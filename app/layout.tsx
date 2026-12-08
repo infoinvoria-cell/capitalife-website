@@ -43,6 +43,8 @@ const dmSerif = DM_Serif_Display({
 
 export const metadata: Metadata = {
   title: "Capitalife",
+  // iPhone soll Zahlen/Adressen nicht selbst in Links verwandeln (sonst passt die Seite nicht mehr zum Server-HTML = Fehler)
+  formatDetection: { telephone: false, address: false, email: false, date: false },
 };
 
 export default function RootLayout({ children }: { children: ReactNode }) {

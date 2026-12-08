@@ -1,0 +1,139 @@
+/* Zusatz-Karten im Dashboard-Mockup: "Was uns wichtig ist" (mit Erde) und Einnahmen-Tabs mit Kurve. */
+.important {
+  position: relative;
+  overflow: hidden;
+}
+/* Erde wie im Dashboard: freigestellte Kugel ragt aus der unteren rechten Ecke, links weich abgedunkelt.
+   Grösse nach Kartenhöhe/-breite (Container der Karte). Dreht sich ganz langsam. */
+.important {
+  container-type: size;
+}
+.globe {
+  --kante: min(105cqh, 68cqw);
+  position: absolute;
+  right: calc(var(--kante) * -0.22);
+  bottom: calc(var(--kante) * -0.22);
+  width: var(--kante);
+  height: var(--kante);
+  background: url("/partner/erde.webp") 50% 50% / contain no-repeat;
+  filter: brightness(0.9);
+  -webkit-mask-image: linear-gradient(to right, rgba(0, 0, 0, 0.25) 0%, #000 55%);
+  mask-image: linear-gradient(to right, rgba(0, 0, 0, 0.25) 0%, #000 55%);
+  animation: glow 8s ease-in-out infinite alternate;
+}
+@keyframes glow {
+  from { filter: brightness(0.8); }
+  to { filter: brightness(1); }
+}
+.focus {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6em;
+  margin: 0.2em 0 0;
+  padding: 0;
+  list-style: none;
+  font-size: 1.05em;
+  font-weight: 500;
+}
+.focus div {
+  display: flex;
+  align-items: center;
+  gap: 0.65em;
+}
+.focus svg {
+  width: 1.15em;
+  height: 1.15em;
+  color: rgba(245, 245, 247, 0.7);
+}
+.note {
+  position: relative;
+  margin: auto 0 0;
+  font-size: 0.82em;
+  color: rgba(245, 245, 247, 0.55);
+}
+.chips {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.45em;
+}
+.chips span {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5em;
+  padding: 0.45em 0.8em;
+  border-radius: 2em;
+  font-size: 0.8em;
+  background: rgba(30, 30, 34, 0.85);
+  animation: chipIn 6s ease-out infinite;
+}
+.chips span:nth-child(2) {
+  animation-delay: 0.4s;
+}
+@keyframes chipIn {
+  0% { opacity: 0; transform: translateY(0.4em); }
+  12%, 90% { opacity: 1; transform: none; }
+  100% { opacity: 0; }
+}
+.chips svg {
+  width: 1em;
+  height: 1em;
+  color: #e2ca7a;
+}
+
+.tabs {
+  display: flex;
+  gap: 0.4em;
+}
+.tabs span {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45em;
+  padding: 0.5em 0.9em;
+  border-radius: 2em;
+  font-size: 0.85em;
+  font-weight: 500;
+  color: rgba(245, 245, 247, 0.6);
+}
+.tabs span[data-active] {
+  color: #fff;
+  background: rgba(255, 255, 255, 0.1);
+}
+.tabs svg {
+  width: 1.05em;
+  height: 1.05em;
+}
+
+/* Linie deckt sich weich von links nach rechts auf, steht kurz, blendet aus (ein Element, kein Ruckeln) */
+.line {
+  animation: reveal 7s cubic-bezier(0.45, 0, 0.2, 1) infinite;
+  will-change: clip-path, opacity;
+}
+@keyframes reveal {
+  0% {
+    clip-path: inset(0 100% 0 0);
+    opacity: 1;
+  }
+  45% {
+    clip-path: inset(0 0 0 0);
+    opacity: 1;
+  }
+  88% {
+    clip-path: inset(0 0 0 0);
+    opacity: 1;
+  }
+  100% {
+    clip-path: inset(0 0 0 0);
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .globe,
+  .chips span,
+  .line {
+    animation: none;
+  }
+}

@@ -176,6 +176,7 @@
 }
 
 .link {
+  white-space: nowrap; /* nie umbrechen, auch in der schmalen Leiste */
   font-size: 0.875rem;
   color: rgba(255, 255, 255, 0.7);
   text-decoration: none;
@@ -223,11 +224,25 @@
 }
 
 .cta {
+  white-space: nowrap;
   composes: solid from "../../../ui/Button.module.css";
   justify-self: end;
   height: 2.5rem;
   padding-inline: 1.25rem;
   font-size: 0.9375rem;
+}
+
+/* Kurzes Wort nur in der schmalen Leiste (falls die Seite eins angibt, z. B. /partner "Eintragen") */
+.ctaShort {
+  display: none;
+}
+
+.compact .cta[data-short] .ctaFull {
+  display: none;
+}
+
+.compact .cta[data-short] .ctaShort {
+  display: inline;
 }
 
 /* Handy: keine Leiste, nur Logo links und Menü-Symbol rechts, ohne Glas */
