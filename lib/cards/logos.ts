@@ -75,10 +75,8 @@ const PAINTERS: Record<string, Painter> = {
   },
 };
 
-// Zeichen aus Bilddateien (weiss, transparent), z. B. Levantis-Baum aus public/Levantis_partner.png
-const IMAGE_MARKS: Record<string, string> = {
-  Levantis: "/hero/levantis-icon.png",
-};
+// Zeichen aus Bilddateien (weiss, transparent), Schlüssel = Name aus tools.ts
+const IMAGE_MARKS: Record<string, string> = {};
 
 const cache = new Map<string, HTMLCanvasElement>();
 const loadingImg = new Set<string>();
