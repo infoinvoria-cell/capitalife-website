@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Cinzel, DM_Serif_Display, Inter, Montserrat, Playfair_Display } from "next/font/google";
+import { Cinzel, DM_Serif_Display, Inter, Montserrat } from "next/font/google";
 import type { ReactNode } from "react";
 
 import { LanguageProvider } from "@/lib/i18n/language";
@@ -25,14 +25,6 @@ const cinzel = Cinzel({
   display: "swap",
 });
 
-const playfair = Playfair_Display({
-  subsets: ["latin", "latin-ext"],
-  weight: ["400", "500", "600", "700"],
-  style: ["normal", "italic"],
-  variable: "--font-playfair",
-  display: "swap",
-});
-
 const dmSerif = DM_Serif_Display({
   subsets: ["latin", "latin-ext"],
   weight: "400",
@@ -51,7 +43,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
   return (
     <html
       lang="en"
-      className={`${inter.variable} ${montserrat.variable} ${cinzel.variable} ${playfair.variable} ${dmSerif.variable}`}
+      className={`${inter.variable} ${montserrat.variable} ${cinzel.variable} ${dmSerif.variable}`}
     >
       <body className="min-h-screen bg-brand-bg font-sans text-white antialiased">
         <LanguageProvider>{children}</LanguageProvider>
