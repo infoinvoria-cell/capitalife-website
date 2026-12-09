@@ -2,7 +2,7 @@
 // Alle Texte sind Platzhalter bis Jeroen sie freigibt.
 // Varianten: zum Wechseln nur den Index unten bei "headline" ändern.
 export const heroHeadlines = [
-  { line1: "Claim your place", line2: "on the waitlist." },
+  { line1: "Claim your place", line2: "on the waitlist" }, // aktiv, ohne Schlusspunkt
   { line1: "Secure your place", line2: "on the waitlist." },
   { line1: "Your place on the waitlist", line2: "is waiting." },
   { line1: "Be first", line2: "on the waitlist." },
@@ -147,6 +147,8 @@ export const heroKpiSets: readonly KpiSet[] = [
 ];
 
 type Link = { label: string; href: string };
+/** navCta.short: kürzere Beschriftung, sobald die Kopfzeile beim Scrollen schmaler wird (optional) */
+export type NavLinks = { nav: readonly Link[]; navCta: Link & { short?: string } };
 export type HeroCopy = {
   headline: { line1: string; line2: string };
   badge: string;
@@ -184,7 +186,7 @@ export const heroCopy: Record<"en" | "de", HeroCopy> = {
     menu: { open: "Open menu", close: "Close menu" },
   },
   de: {
-    headline: { line1: "Sichere dir deinen Platz", line2: "auf der Warteliste." },
+    headline: { line1: "Sichere dir deinen Platz", line2: "auf der Warteliste" },
     badge: "Bald verfügbar",
     primary: { label: "Auf die Warteliste", href: "#waitlist" },
     secondary: { label: "Wer wir sind", href: "#strategy" },

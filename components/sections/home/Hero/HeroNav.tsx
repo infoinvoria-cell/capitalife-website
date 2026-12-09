@@ -4,7 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { useCallback, useEffect, useRef, useState } from "react";
 
-import { heroCopy } from "@/content/home/hero";
+import { heroCopy, type NavLinks } from "@/content/home/hero";
 import { useLanguage } from "@/lib/i18n/language";
 import { HeroMobileMenu } from "./HeroMobileMenu";
 import menuStyles from "./HeroMobileMenu.module.css";
@@ -12,9 +12,12 @@ import styles from "./HeroNav.module.css";
 
 // Schwebende Liquid-Glass-Leiste: oben 1000 px, beim Scrollen schmaler (720 px).
 // Handy: keine Leiste, nur Logo links und Menü-Symbol rechts; das Menü öffnet HeroMobileMenu.
-export function HeroNav() {
+// links: andere Menüpunkte/Button für Unterseiten (z. B. /partner); ohne Angabe die der Startseite.
+export function HeroNav({ links }: { links?: Record<"en" | "de", NavLinks> } = {}) {
   const { lang, setLang } = useLanguage();
-  const { nav, navCta, langSwitch, menu } = heroCopy[lang];
+  const { langSwitch, menu } = heroCopy[lang];
+  const { nav, navCta } = links?.[lang] ?? heroCopy[lang];
+  const ctaShort = "short" in navCta ? navCta.short : undefined;
   const [compact, setCompact] = useState(false);
   const [open, setOpen] = useState(false);
   const close = useCallback(() => setOpen(false), []);
@@ -71,8 +74,15 @@ export function HeroNav() {
           >
             {lang.toUpperCase()}
           </button>
-          <Link href={navCta.href} className={styles["cta"]}>
-            {navCta.label}
+          {/* Schmale Leiste (nach dem Scrollen): nur das kurze Wort, damit der Button schmaler wird */}
+          <Link
+            href={navCta.href}
+            className={styles["cta"]}
+            data-short={ctaShort ? "" : undefined}
+            aria-label={ctaShort ? navCta.label : undefined}
+          >
+            <span className={styles["ctaFull"]}>{navCta.label}</span>
+            {ctaShort && <span className={styles["ctaShort"]}>{ctaShort}</span>}
           </Link>
         </div>
         <button
@@ -89,7 +99,7 @@ export function HeroNav() {
           />
         </button>
       </header>
-      <HeroMobileMenu id="mobile-menu" open={open} onClose={close} />
+      <HeroMobileMenu id="mobile-menu" open={open} onClose={close} links={links} />
     </>
   );
 }

@@ -1,0 +1,125 @@
+/* Partner-Infos: gleicher Grund wie "Über uns" (schwarz > warmes Grau > schwarz, Hauch Gold) */
+.info {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: clamp(2.5rem, 6svh, 4rem);
+  padding: clamp(4rem, 8vw, 6rem) var(--container-padding-inline) clamp(5rem, 10vw, 8rem);
+  background:
+    radial-gradient(60% 40% at 50% 30%, rgba(226, 202, 122, 0.05), transparent 70%),
+    linear-gradient(180deg, var(--color-brand-bg) 0%, #0d0c0b 35%, #0f0e0c 60%, var(--color-brand-bg) 100%);
+  color: #fff;
+  font-family: var(--font-inter), -apple-system, "SF Pro Text", system-ui, sans-serif;
+}
+
+.statement {
+  max-width: 26ch;
+  margin: 0;
+  font-size: clamp(1.75rem, 3.2vw, 3rem);
+  font-weight: 400;
+  line-height: 1.15;
+  letter-spacing: -0.025em;
+  text-align: center;
+  text-wrap: balance;
+}
+
+.steps {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(1.25rem, 2.5vw, 2.25rem);
+  width: min(100%, 68rem);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.title {
+  margin: 1.5rem 0 0.75rem;
+  font-size: 1.1875rem;
+  font-weight: 400;
+  color: #fff;
+}
+
+.text {
+  margin: 0;
+  max-width: 34ch;
+  font-size: 0.9375rem;
+  font-weight: 300;
+  line-height: 1.55;
+  color: rgba(255, 255, 255, 0.58);
+}
+
+/* Schritte als eigene Sektion: schlichter schwarzer Grund, kein Verlauf */
+.stepsSection {
+  background: var(--color-brand-bg);
+  padding-top: clamp(3rem, 6vw, 4.5rem);
+  padding-bottom: 0;
+}
+.stepsSection .stepsTitle {
+  margin-top: 0; /* Abstand kommt nur vom Sektions-Innenabstand, nicht doppelt */
+}
+
+.stepsTitle {
+  margin: clamp(1.5rem, 4vw, 3rem) 0 0;
+  font-size: clamp(1.5rem, 2.4vw, 2.25rem);
+  font-weight: 400;
+  letter-spacing: -0.02em;
+  text-align: center;
+}
+
+/* Schritte: ohne Kasten, runde Nummer, dünne Linie verbindet die drei */
+.step {
+  position: relative;
+  min-width: 0;
+  text-align: center;
+}
+
+.step .text {
+  margin-inline: auto;
+}
+
+.step:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  top: 1.25rem;
+  left: calc(50% + 2rem);
+  width: calc(100% - 4rem + clamp(1.25rem, 2.5vw, 2.25rem));
+  height: 1px;
+  background: linear-gradient(90deg, rgba(255, 255, 255, 0.18), rgba(255, 255, 255, 0.04));
+}
+
+.dot {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 50%;
+  font-size: 0.9375rem;
+  color: #fff;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.08), rgba(255, 255, 255, 0.02));
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.16);
+}
+
+/* Handy und Tablet hochkant: alles untereinander */
+@media (max-width: 860px), (max-width: 1100px) and (orientation: portrait) {
+  .steps {
+    grid-template-columns: 1fr;
+    gap: 2.5rem;
+    width: min(100%, 30rem);
+  }
+
+  .step:not(:last-child)::after {
+    display: none;
+  }
+}
+
+
+/* Handy/Tablet: Karten minimal heller als der Seitenhintergrund, damit man die Box erkennt.
+   Desktop behält die dunkle Box-Farbe wie auf der Startseite. */
+@media (max-width: 899px) {
+  .info .frame {
+    background: radial-gradient(120% 90% at 0% 0%, rgba(255, 255, 255, 0.08), transparent 60%), #111111;
+    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.11);
+  }
+}

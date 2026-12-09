@@ -6,7 +6,18 @@ import type { DragHandlers, Draw } from "@/lib/cards/types";
 
 // Zeichnet eine Animation scharf (Retina) und nur, solange sie sichtbar ist.
 // Optional: wischen mit Maus oder Finger (drag). Bei "weniger Bewegung" ein einziges ruhiges Bild.
-export function AnimCanvas({ draw, drag, className }: { draw: Draw; drag?: DragHandlers; className?: string }) {
+// startOnVisible: Zeit beginnt erst, wenn die Karte zum ersten Mal sichtbar wird (für einmalige Aufbau-Animationen).
+export function AnimCanvas({
+  draw,
+  drag,
+  className,
+  startOnVisible = false,
+}: {
+  draw: Draw;
+  drag?: DragHandlers;
+  className?: string;
+  startOnVisible?: boolean;
+}) {
   const ref = useRef<HTMLCanvasElement>(null);
 
   useEffect(() => {
@@ -16,7 +27,8 @@ export function AnimCanvas({ draw, drag, className }: { draw: Draw; drag?: DragH
     const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     let raf = 0;
     let visible = false;
-    const t0 = performance.now();
+    let t0 = performance.now();
+    let started = !startOnVisible;
 
     const frame = () => {
       const dpr = Math.min(window.devicePixelRatio || 1, 2);
@@ -26,16 +38,21 @@ export function AnimCanvas({ draw, drag, className }: { draw: Draw; drag?: DragH
       if (canvas.height !== Math.round(h * dpr)) canvas.height = Math.round(h * dpr);
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       ctx.clearRect(0, 0, w, h);
-      draw(ctx, w, h, still ? 4 : (performance.now() - t0) / 1000);
+      draw(ctx, w, h, still ? 4 : started ? (performance.now() - t0) / 1000 : 0);
     };
     const loop = () => {
       frame();
       raf = visible && !still ? requestAnimationFrame(loop) : 0;
     };
+    // Aufbau startet erst, wenn die Karte zu 40 % im Bild ist (sonst ist er beim Hinschauen schon halb vorbei)
     const io = new IntersectionObserver(([e]) => {
       visible = Boolean(e?.isIntersecting);
+      if (visible && !started && (e?.intersectionRatio ?? 0) >= 0.4) {
+        started = true;
+        t0 = performance.now();
+      }
       if (visible && !raf) raf = requestAnimationFrame(loop);
-    });
+    }, { threshold: [0, 0.4] });
     io.observe(canvas);
     const ro = new ResizeObserver(frame);
     ro.observe(canvas);
@@ -78,7 +95,7 @@ export function AnimCanvas({ draw, drag, className }: { draw: Draw; drag?: DragH
       canvas.removeEventListener("pointerup", up);
       canvas.removeEventListener("pointercancel", up);
     };
-  }, [draw, drag]);
+  }, [draw, drag, startOnVisible]);
 
   return <canvas ref={ref} className={className} aria-hidden />;
 }

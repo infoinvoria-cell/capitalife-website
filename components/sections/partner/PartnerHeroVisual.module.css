@@ -1,0 +1,149 @@
+/* Rennfahrer rechts, liegt hinter Text und Kennzahlen */
+.scene {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  background: var(--color-brand-bg);
+}
+
+/* Bühne rechts unten; Höhe nach Bildschirm, Seitenverhältnis wie das Bild (1600 × 1462) */
+.stage {
+  position: absolute;
+  right: max(-6rem, calc(50% - 52rem));
+  bottom: 0;
+  height: min(82svh, 50vw, 48rem); /* sehr grosse Bildschirme: gedeckelt, damit die Angaben frei bleiben */
+  aspect-ratio: 1600 / 1462;
+}
+
+/* Leuchten in Fahrer-Form (Loop): die Silhouette (Maske = Bild) leicht vergrössert und weichgezeichnet
+   hinter der Figur; darauf wandert ein heller weisser Lichtpunkt endlos einmal rundherum. */
+.auraWrap {
+  position: absolute;
+  inset: 0;
+  filter: blur(60px); /* sehr weich */
+  transform: scale(1.06);
+  transform-origin: 50% 100%;
+  animation: auraIn 2s 0.6s ease both;
+}
+
+@property --a {
+  syntax: "<angle>";
+  inherits: false;
+  initial-value: 0deg;
+}
+
+.aura {
+  position: absolute;
+  inset: 0;
+  -webkit-mask: url("/partner/fahrer.webp?v=4") 50% 100% / contain no-repeat;
+  mask: url("/partner/fahrer.webp?v=4") 50% 100% / contain no-repeat;
+  background: conic-gradient(
+    from var(--a) at 58% 38%,
+    rgba(255, 255, 255, 0.12) 0deg,
+    rgba(255, 255, 255, 0.5) 30deg,
+    rgba(255, 255, 255, 0.12) 90deg,
+    rgba(255, 255, 255, 0.12) 360deg
+  );
+  animation: around 18s linear infinite; /* langsam */
+}
+
+/* Nicht im Bild: Leuchten anhalten (spart Rechenzeit, sonst ruckeln Animationen weiter unten) */
+.scene[data-paused] .aura {
+  animation-play-state: paused;
+}
+
+@keyframes around {
+  to {
+    --a: 360deg;
+  }
+}
+
+@keyframes auraIn {
+  from {
+    opacity: 0;
+  }
+}
+
+/* Beim Scrollen: Fahrer wandert leicht nach unten (Parallax) und wird dunkel */
+@supports (animation-timeline: scroll()) {
+  .stage {
+    animation: sink linear both;
+    animation-timeline: scroll(root);
+    animation-range: 0 100vh;
+  }
+
+  @keyframes sink {
+    to {
+      transform: translateY(28vh); /* deutlicher Parallax */
+      filter: brightness(0.25);
+    }
+  }
+}
+
+/* Figur steht fest; blendet beim Laden nur ein */
+.driver {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: 50% 100%;
+  user-select: none;
+  filter: brightness(0.82); /* insgesamt etwas dunkler */
+  /* Start: steigt aus der Tiefe nach vorn (von unten, kleiner, unscharf), danach steht die Figur still */
+  animation: driverIn 1.8s 0.2s cubic-bezier(0.16, 0.8, 0.2, 1) both;
+}
+
+@keyframes driverIn {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 8%, 0) scale(0.9);
+    filter: brightness(0.82) blur(14px);
+  }
+}
+
+
+/* Schatten: unten weich in Schwarz, links abgedunkelt für den Text */
+.shade {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(180deg, transparent 70%, var(--color-brand-bg) 100%),
+    linear-gradient(90deg, rgba(0, 0, 0, 0.55) 0%, transparent 45%);
+  pointer-events: none;
+}
+
+/* Gestapelt (Handy, Tablet hochkant): Fahrer unten rechts unter dem Text.
+   Hier kein Abdunkeln/Absinken beim Scrollen, sonst ist er schon dunkel, wenn man ihn erreicht. */
+@media (max-width: 899px), (orientation: portrait) and (max-width: 1100px) {
+  .stage {
+    animation: none;
+  }
+  /* Handy: Licht rückt 10× pro Sekunde weiter statt 60× (unter der Weichzeichnung nicht sichtbar, aber kein Ruckeln) */
+  .aura {
+    animation-timing-function: steps(180);
+  }
+  .stage {
+    right: -18vw;
+    height: auto;
+    width: min(112vw, 46rem);
+    /* Parallax: Fahrer bleibt beim Scrollen zurück (ohne Abdunkeln); --sy kommt aus PartnerHeroMinimal.tsx */
+    translate: 0 calc(var(--sy, 0) * 0.16px); /* dezent */
+    will-change: translate;
+  }
+  .shade {
+    background: linear-gradient(180deg, var(--color-brand-bg) 0%, transparent 38%, transparent 78%, var(--color-brand-bg) 100%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .stage {
+    translate: none;
+  }
+  .stage,
+  .auraWrap,
+  .aura,
+  .driver {
+    animation: none;
+  }
+}

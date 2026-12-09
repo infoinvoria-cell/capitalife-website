@@ -1,0 +1,405 @@
+/* Dashboard-Mockups. Alle Masse in em; die Grundschrift hängt an der Breite des Bildschirms (cqw),
+   so skaliert das Mockup als Ganzes mit, wie ein Screenshot. */
+
+.desktop,
+.phone {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  background: #000;
+  color: #f5f5f7;
+  font-family: var(--font-inter), -apple-system, system-ui, sans-serif;
+  text-align: left;
+  /* reines Bild: nicht markierbar, nicht anklickbar */
+  user-select: none;
+  pointer-events: none;
+}
+
+.desktop {
+  font-size: 1.12cqw;
+  padding: 2.4em 2.4em 2.4em 7.2em;
+}
+
+.phone {
+  font-size: 4.4cqw;
+  display: flex;
+  flex-direction: column;
+  gap: 0.9em;
+  padding: 4.4em 1.1em 5em;
+}
+
+/* Seitentitel wie im Dashboard */
+.pageTitle {
+  font-size: 1.55em;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  color: #f5f5f7;
+}
+
+/* Kopf wie im Dashboard: links Titel + Seitenname, rechts kleines Logo */
+.head,
+.phoneHead {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  margin-bottom: 1.6em;
+}
+.headText {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45em;
+}
+/* Crossover wie im Dashboard: Capitalife | Team-Logo */
+.logos {
+  display: flex;
+  align-items: center;
+  gap: 0.7em;
+  margin-top: 0.45em; /* etwas tiefer, auf Höhe der Überschrift */
+}
+.headLogo {
+  width: 1.55em;
+  height: 1.8em;
+  object-fit: contain;
+}
+.strich {
+  width: 1px;
+  height: 1.5em;
+  background: rgba(255, 255, 255, 0.25);
+}
+.phoneHead {
+  margin-bottom: 0.3em;
+}
+.pageName {
+  font-size: 0.95em;
+  color: rgba(245, 245, 247, 0.55);
+}
+
+/* Dock links: Glas-Kapsel, aktive Seite weiss mit Punkt */
+.dock {
+  position: absolute;
+  left: 1.1em;
+  top: 40%; /* im sichtbaren oberen Teil (unten verläuft das Mockup in Schwarz) */
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.15em;
+  padding: 1.3em 0.95em;
+  border-radius: 2em;
+  background: rgba(20, 20, 24, 0.9);
+  transform: translateY(-50%);
+}
+/* Team-Logo als erstes Dock-Element (reagiert wie die Icons auf Hover) */
+.dockLogo {
+  width: 1.6em;
+  height: 1.8em;
+  margin-bottom: 0.6em;
+}
+.dockLogo img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+.dockItem,
+.tabbar span {
+  position: relative;
+  display: block;
+  width: 1.55em;
+  height: 1.55em;
+  color: rgba(245, 245, 247, 0.5);
+}
+.dockItem[data-active],
+.tabbar span[data-active] {
+  color: #fff;
+}
+.dockItem[data-active]::before {
+  content: "";
+  position: absolute;
+  left: -0.85em;
+  top: 50%;
+  width: 0.3em;
+  height: 0.3em;
+  border-radius: 50%;
+  background: #fff;
+  transform: translateY(-50%);
+}
+.dockItem svg,
+.tabbar svg {
+  width: 100%;
+  height: 100%;
+}
+
+/* Dock reagiert auf die Maus (nur ansehen, nicht klicken): Lupe mit Nachbarn, Name als Etikett */
+.dock {
+  pointer-events: auto;
+  cursor: default;
+}
+.dockItem {
+  transition:
+    transform 0.25s cubic-bezier(0.2, 0.7, 0.2, 1),
+    color 0.2s;
+  transform-origin: left center;
+}
+.dockItem:hover {
+  color: #fff;
+  transform: scale(1.4) translateX(0.25em);
+}
+.dockItem:hover + .dockItem,
+.dockItem:has(+ .dockItem:hover) {
+  transform: scale(1.15) translateX(0.1em);
+}
+.dockLabel {
+  position: absolute;
+  left: calc(100% + 1em);
+  top: 50%;
+  padding: 0.3em 0.65em;
+  border-radius: 0.6em;
+  font-size: 0.55em;
+  white-space: nowrap;
+  color: #f5f5f7;
+  background: rgba(44, 44, 46, 0.96);
+  opacity: 0;
+  transform: translate(-0.3em, -50%);
+  transition:
+    opacity 0.15s,
+    transform 0.15s;
+  pointer-events: none;
+}
+.dockItem:hover .dockLabel {
+  opacity: 1;
+  transform: translate(0, -50%);
+}
+
+/* Raster wie Dashboard-Home: links hohe Karte, rechts oben zwei, rechts unten breit */
+.grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  grid-template-rows: 1fr 1.65fr;
+  gap: 1.2em;
+  height: calc(100% - 5.6em);
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: 1em;
+  min-width: 0;
+  min-height: 0;
+  padding: 1.4em;
+  border-radius: 1.4em;
+  background: linear-gradient(145deg, #2e2e34 0%, #0a0a0c 38%);
+}
+.steps {
+  grid-row: 1 / 3;
+}
+.chart {
+  grid-column: 2 / 4;
+}
+
+.cardHead {
+  display: flex;
+  align-items: center;
+  gap: 0.6em;
+  margin: 0;
+  font-size: 1em;
+  font-weight: 500;
+  color: rgba(245, 245, 247, 0.85);
+}
+.cardIcon {
+  display: grid;
+  place-items: center;
+  width: 2em;
+  height: 2em;
+  border-radius: 0.6em;
+  background: rgba(255, 255, 255, 0.07);
+}
+.cardIcon svg {
+  width: 1.1em;
+  height: 1.1em;
+}
+
+.box {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.8em;
+  padding: 1.1em;
+  border-radius: 1em;
+  background: rgba(255, 255, 255, 0.07);
+}
+.boxTitle {
+  font-size: 0.9em;
+  font-weight: 500;
+  color: rgba(245, 245, 247, 0.85);
+}
+/* Fortschritt ohne Zahl */
+.progress {
+  display: block;
+  width: 100%;
+  height: 0.35em;
+  border-radius: 1em;
+  background: rgba(255, 255, 255, 0.08);
+}
+.progress span {
+  display: block;
+  width: 38%;
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, rgba(226, 202, 122, 0.6), #e2ca7a);
+  transform-origin: left;
+  animation: fill 6s ease-in-out infinite;
+}
+@keyframes fill {
+  0% { transform: scaleX(0.15); }
+  45%, 85% { transform: scaleX(1); }
+  100% { transform: scaleX(0.15); }
+}
+.pill {
+  padding: 0.5em 1em;
+  border-radius: 2em;
+  font-size: 0.8em;
+  font-weight: 500;
+  background: rgba(255, 255, 255, 0.09);
+}
+
+.stepList {
+  display: flex;
+  flex-direction: column;
+  gap: 1.9em;
+  margin: 0.8em 0 0;
+  padding: 0;
+  list-style: none;
+}
+.stepRow {
+  display: flex;
+  gap: 1em;
+}
+.num {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 2em;
+  height: 2em;
+  border-radius: 50%;
+  font-size: 0.85em;
+  background: rgba(255, 255, 255, 0.1);
+  margin-top: 0.2em; /* Mitte des Kreises auf Höhe der ersten Textzeile */
+}
+.lines {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 0.35em;
+  padding-top: 0.35em;
+}
+.stepTitle {
+  font-size: 1em;
+  font-weight: 500;
+  color: #f5f5f7;
+}
+.stepText {
+  font-size: 0.82em;
+  color: rgba(245, 245, 247, 0.5);
+}
+
+.phaseValue {
+  margin: 0;
+  font-size: 2.2em;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+}
+.stepper {
+  display: flex;
+  justify-content: space-between;
+  margin: auto 0 0.3em;
+  padding: 0;
+  list-style: none;
+  font-size: 0.8em;
+  color: rgba(245, 245, 247, 0.55);
+}
+.stepperItem {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.6em;
+}
+.stepper span {
+  width: 1em;
+  height: 1em;
+  border: 1.5px solid rgba(255, 255, 255, 0.7);
+  border-radius: 50%;
+}
+.stepperItem[data-active] {
+  color: #fff;
+}
+.stepperItem[data-active] span {
+  border-color: #e2ca7a;
+  background: #e2ca7a;
+  animation: ping 2.4s ease-out infinite;
+}
+/* aktiver Phasen-Punkt: feiner Ring, der sich ausbreitet */
+@keyframes ping {
+  0% { box-shadow: 0 0 0 0 rgba(226, 202, 122, 0.55); }
+  70%, 100% { box-shadow: 0 0 0 0.7em rgba(226, 202, 122, 0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .progress span,
+  .stepperItem[data-active] span {
+    animation: none;
+  }
+}
+
+/* feste Höhe direkt unter den Tabs, damit die Linie im sichtbaren oberen Teil liegt */
+.chartSvg {
+  flex: none;
+  width: 100%;
+  height: 9em;
+  margin-top: 0.4em;
+}
+
+/* Handy: Navigation unten als Glas-Leiste */
+.tabbar {
+  position: absolute;
+  left: 0.9em;
+  right: 0.9em;
+  bottom: 1.1em;
+  display: flex;
+  justify-content: space-around;
+  padding: 0.9em 0.6em;
+  border-radius: 2em;
+  background: rgba(30, 30, 34, 0.75);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(12px);
+}
+
+.next {
+  margin: 0.6em 0 0;
+  font-size: 0.85em;
+  color: rgba(245, 245, 247, 0.55);
+}
+
+/* Chat-Knopf unten rechts wie im Dashboard */
+.chat {
+  position: absolute;
+  right: 2.2em;
+  bottom: 2.2em;
+  display: grid;
+  place-items: center;
+  width: 3.4em;
+  height: 3.4em;
+  border-radius: 50%;
+  color: #fff;
+  background: rgba(50, 50, 56, 0.9);
+}
+.chat svg {
+  width: 1.4em;
+  height: 1.4em;
+}
+.chatPhone {
+  right: 1.1em;
+  bottom: 5.6em;
+  width: 2.8em;
+  height: 2.8em;
+}

@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useEffect } from "react";
 
-import { heroCopy } from "@/content/home/hero";
+import { heroCopy, type NavLinks } from "@/content/home/hero";
 import { useLanguage } from "@/lib/i18n/language";
 import styles from "./HeroMobileMenu.module.css";
 
@@ -13,13 +13,15 @@ export function HeroMobileMenu({
   id,
   open,
   onClose,
+  links,
 }: {
   id: string;
   open: boolean;
   onClose: () => void;
+  links?: Record<"en" | "de", NavLinks>;
 }) {
   const { lang, setLang } = useLanguage();
-  const { nav, navCta } = heroCopy[lang];
+  const { nav, navCta } = links?.[lang] ?? heroCopy[lang];
 
   // Escape schliesst, Seite dahinter scrollt nicht mit
   useEffect(() => {

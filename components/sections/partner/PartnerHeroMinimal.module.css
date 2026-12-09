@@ -1,0 +1,198 @@
+/* Partner-Hero: Text links und linksbündig, Rennfahrer rechts (PartnerHeroVisual).
+   ".hero .x" schlägt die Regeln aus HeroMinimal.module.css / HeroKpis.module.css (höhere Spezifität). */
+
+/* Breit (Desktop, Tablet quer): Text links bündig mit der Kopfzeile, vertikal etwa mittig, Kennzahlen darunter */
+@media (min-width: 900px) and (min-height: 601px) {
+  .hero .copy {
+    left: max(var(--container-padding-inline), calc(50% - 500px)); /* = linke Kante der Kopfzeile (HeroNav, 1000 px mittig) */
+    right: auto;
+    top: calc(50svh - 11rem);
+    width: min(38rem, 48%); /* Text endet vor dem Helm */
+    align-items: flex-start;
+    padding-inline: 0;
+    text-align: left;
+  }
+
+  .hero .actions {
+    justify-content: flex-start;
+  }
+
+  .hero .kpis {
+    left: max(var(--container-padding-inline), calc(50% - 500px)); /* = linke Kante der Kopfzeile (HeroNav, 1000 px mittig) */
+    right: auto;
+    width: auto;
+    margin: 0;
+    bottom: 14svh;
+    text-align: left;
+    /* Spalten nur so breit wie ihr Text, damit der dritte Punkt nicht in den Fahrer ragt */
+    grid-template-columns: repeat(3, max-content);
+    column-gap: clamp(2rem, 3.6vw, 3.5rem);
+  }
+}
+
+@media (min-width: 900px) and (min-height: 601px) and (max-height: 860px) {
+  .hero .kpis {
+    bottom: 9svh;
+  }
+}
+
+/* Gestapelt (Handy, Tablet hochkant, sehr niedrige Fenster): Text oben mittig, Fahrer darunter,
+   die drei Angaben liegen als Glas-Labels frei verteilt auf dem Fahrer */
+@media (max-width: 899px), (max-height: 600px), (orientation: portrait) and (max-width: 1100px) {
+  .hero {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    /* unten Platz für den Fahrer (Bühne: Breite min(112vw, 46rem), Höhe ≈ 0,91 × Breite) */
+    padding: max(7rem, 16svh) var(--container-padding-inline) min(104vw, 43rem);
+  }
+
+  .hero .copy {
+    position: static;
+    align-items: center;
+    gap: 1.5rem;
+    padding-inline: 0;
+    text-align: center;
+  }
+
+  .hero .actions {
+    justify-content: center;
+    align-items: center;
+  }
+
+  .hero .subline {
+    margin-inline: auto;
+  }
+
+  /* Fläche der Labels = Fläche des Fahrers unten in der Hero */
+  .hero .kpis {
+    position: absolute;
+    inset: auto 0 0 0;
+    display: block;
+    width: auto;
+    height: min(104vw, 43rem);
+    margin: 0;
+    text-align: left;
+    animation: none; /* kein Ausblenden beim Scrollen: die Labels sitzen ja erst unten */
+    pointer-events: none;
+  }
+}
+
+/* Glas-Label (Liquid Glass): fast klar, nur leicht weichgezeichnet, helle Kanten; Text mittig.
+   Parallax: jedes Label wandert beim Scrollen eigen schnell (translate, damit es sich nicht mit dem Einblenden beisst).
+   --sy = Scroll-Position in px, gesetzt in PartnerHeroMinimal.tsx */
+@media (max-width: 899px), (max-height: 600px), (orientation: portrait) and (max-width: 1100px) {
+  .hero .kpis > div {
+    position: absolute;
+    padding: 0.55rem 1.05rem 0.6rem;
+    border-radius: 1rem;
+    text-align: center;
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.07), rgba(255, 255, 255, 0.01));
+    -webkit-backdrop-filter: blur(5px) saturate(1.8) brightness(1.08);
+    backdrop-filter: blur(5px) saturate(1.8) brightness(1.08);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.38),
+      inset 0 -1px 0 rgba(255, 255, 255, 0.1),
+      inset 0 0 0 1px rgba(255, 255, 255, 0.14),
+      inset 0 0 14px rgba(255, 255, 255, 0.05),
+      0 8px 24px rgba(0, 0, 0, 0.28);
+    translate: 0 calc(var(--sy, 0) * var(--depth) * 1px);
+    will-change: translate;
+  }
+
+  .hero .kpis dt {
+    font-size: 0.75rem;
+  }
+
+  .hero .kpis dd {
+    margin-top: 0.15rem;
+    font-size: 1rem;
+  }
+
+  /* --depth: wie stark das Label beim Scrollen zurückbleibt (Fahrer 0.16, Labels davor schneller = näher) */
+  .hero .kpis > div:nth-child(1) {
+    top: 16%;
+    left: 6%;
+    --depth: 0.06;
+  }
+
+  .hero .kpis > div:nth-child(2) {
+    top: 44%;
+    right: 5%;
+    --depth: 0.1;
+  }
+
+  .hero .kpis > div:nth-child(3) {
+    bottom: 14%;
+    left: 12%;
+    --depth: 0.02;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero .kpis > div {
+    translate: none;
+  }
+}
+
+/* Kurzer Satz unter der Überschrift: ruhig, grau, näher an der Überschrift als an den Buttons */
+.subline {
+  max-width: 30rem;
+  margin: -0.5rem 0 0.25rem;
+  font-size: clamp(1rem, 1.25vw, 1.125rem);
+  font-weight: 300;
+  line-height: 1.55;
+  color: rgba(255, 255, 255, 0.62);
+  text-wrap: pretty;
+}
+
+/* Start-Animation: alles kommt aus der Tiefe (unten hinten, leicht unscharf) nach vorn, Element für Element:
+   Label, Überschrift, Satz, Buttons, dann die drei Angaben. Gleiche Bewegung wie beim Scrollen weiter unten. */
+.hero .copy > *,
+.hero .actions > a,
+.hero .kpis > div {
+  animation: depthIn 1.3s var(--d, 0s) cubic-bezier(0.16, 0.8, 0.2, 1) both;
+}
+.hero .copy > :nth-child(1) { --d: 0.05s; }
+.hero .copy > :nth-child(2) { --d: 0.18s; }
+.hero .copy > :nth-child(3) { --d: 0.32s; }
+.hero .copy > .actions { animation: none; }
+.hero .actions > a:nth-child(1) { --d: 0.46s; }
+.hero .actions > a:nth-child(2) { --d: 0.58s; }
+.hero .kpis > div:nth-child(1) { --d: 0.78s; }
+.hero .kpis > div:nth-child(2) { --d: 0.9s; }
+.hero .kpis > div:nth-child(3) { --d: 1.02s; }
+
+@keyframes depthIn {
+  from {
+    opacity: 0;
+    transform: perspective(900px) translate3d(0, 64px, -220px) rotateX(22deg);
+    filter: blur(8px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero .copy > *,
+  .hero .actions > a,
+  .hero .kpis > div {
+    animation: none;
+  }
+}
+
+/* Handy: was beim Scrollen nach oben wandert, wird dunkler. Eine dunkle Fläche über der ganzen Hero,
+   Deckkraft wächst mit --hp (0 oben, 1 ganz weggescrollt; gesetzt in PartnerHeroMinimal.tsx). Navigation liegt ausserhalb. */
+.dim {
+  display: none;
+}
+
+@media (max-width: 899px), (max-height: 600px), (orientation: portrait) and (max-width: 1100px) {
+  .dim {
+    display: block;
+    position: absolute;
+    inset: 0;
+    z-index: 20;
+    background: var(--color-brand-bg);
+    opacity: calc(var(--hp, 0) * 0.85);
+    pointer-events: none;
+  }
+}

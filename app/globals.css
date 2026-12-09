@@ -57,13 +57,16 @@ input[type="checkbox"]:focus-visible {
 }
 
 /* Einblenden beim Näherkommen (components/ui/ScrollReveal.tsx): 3D aus der Tiefe, von unten nach oben */
+/* Einblenden aus der Tiefe (ganze Website): Element steigt von unten hinten nach vorn und wird dabei scharf */
 html.reveal [data-reveal] {
   opacity: 0;
-  transform: perspective(900px) translate3d(0, 56px, -140px) rotateX(24deg);
+  transform: perspective(900px) translate3d(0, 64px, -220px) rotateX(22deg);
   transform-origin: 50% 100%;
+  filter: blur(8px);
   transition:
     opacity 0.9s ease var(--rd, 0s),
-    transform 1.15s cubic-bezier(0.16, 0.8, 0.2, 1) var(--rd, 0s);
+    transform 1.25s cubic-bezier(0.16, 0.8, 0.2, 1) var(--rd, 0s),
+    filter 1s ease var(--rd, 0s);
 }
 
 /* Reihenfolge innerhalb einer Gruppe: data-reveal="2" kommt kurz nach "1" usw. */
@@ -74,12 +77,14 @@ html.reveal [data-reveal] {
 html.reveal [data-reveal][data-shown] {
   opacity: 1;
   transform: none;
+  filter: none;
 }
 
 @media (prefers-reduced-motion: reduce) {
   html.reveal [data-reveal] {
     opacity: 1;
     transform: none;
+    filter: none;
     transition: none;
   }
 }

@@ -1,0 +1,225 @@
+/* Partner-Warteliste: gleiche Optik wie die Warteliste der Startseite (Überschrift Weiss > Gold, Glas-Felder) */
+.section {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2.75rem;
+  padding: clamp(5rem, 12vw, 9rem) var(--container-padding-inline) clamp(7rem, 16vw, 12rem);
+  background: var(--color-brand-bg);
+  color: #fff;
+  font-family: var(--font-inter), -apple-system, "SF Pro Text", system-ui, sans-serif;
+  text-align: center;
+}
+
+.title {
+  margin: 0;
+  font-size: clamp(2.25rem, 4.6vw, 4rem);
+  font-weight: 400;
+  line-height: 1.08;
+  letter-spacing: -0.03em;
+  background: linear-gradient(180deg, #ffffff 0%, #ffffff 42%, #e2ca7a 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  padding-bottom: 0.14em;
+  margin-bottom: -0.14em;
+}
+
+.title span {
+  display: block;
+}
+
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 0.875rem;
+  width: min(100%, 38rem);
+}
+
+.row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.875rem;
+}
+
+/* Glas-Feld wie auf dem Handy der Startseite, Fokus dezent weiss */
+.input,
+.textarea {
+  width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+  border: 0;
+  border-radius: 980px;
+  padding: 0 1.25rem;
+  height: 3.25rem;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.07), rgba(255, 255, 255, 0.025));
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.12);
+  font: inherit;
+  font-size: 1rem; /* mindestens 16 px, sonst zoomt iOS */
+  color: #fff;
+  outline: none;
+  transition: box-shadow 0.2s;
+}
+
+.textarea {
+  height: auto;
+  min-height: 7.5rem;
+  padding: 0.95rem 1.25rem;
+  border-radius: 1.5rem;
+  resize: vertical;
+  line-height: 1.5;
+}
+
+.input::placeholder,
+.textarea::placeholder {
+  color: rgba(255, 255, 255, 0.4);
+}
+
+.input:hover,
+.textarea:hover {
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.22);
+}
+
+.input:focus,
+.textarea:focus {
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 255, 255, 0.5),
+    0 0 0 4px rgba(255, 255, 255, 0.06);
+}
+
+/* Rolle: drei Auswahl-Pillen, gewählte wird weiss */
+.types {
+  margin: 0.5rem 0 0.25rem;
+  padding: 0;
+  border: 0;
+  min-width: 0;
+}
+
+.legend {
+  margin: 0 auto 0.875rem;
+  font-size: 0.875rem;
+  color: rgba(255, 255, 255, 0.6);
+}
+
+.chips {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 0.625rem;
+}
+
+.chip {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  height: 2.5rem;
+  padding: 0 1.25rem;
+  border-radius: 980px;
+  font-size: 0.9375rem;
+  color: rgba(255, 255, 255, 0.75);
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.06), rgba(255, 255, 255, 0.02));
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.12);
+  cursor: pointer;
+  transition: color 0.2s, background 0.2s, box-shadow 0.2s;
+}
+
+.chip:hover {
+  color: #fff;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.28);
+}
+
+.chip input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.chip:has(input:focus-visible) {
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 255, 255, 0.5),
+    0 0 0 4px rgba(255, 255, 255, 0.08);
+}
+
+.chip[data-active] {
+  color: #000;
+  background: #fff;
+  box-shadow: none;
+}
+
+.consent {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.625rem;
+  margin: 0.5rem auto 0;
+  max-width: 32rem;
+  font-size: 0.8125rem;
+  line-height: 1.5;
+  text-align: left;
+  color: rgba(255, 255, 255, 0.55);
+  cursor: pointer;
+  transition: color 0.2s;
+}
+
+.consent:hover {
+  color: rgba(255, 255, 255, 0.75);
+}
+
+.consent input {
+  flex: none;
+  margin-top: 0.2rem;
+  accent-color: #fff;
+  cursor: pointer;
+}
+
+.consent a {
+  color: rgba(255, 255, 255, 0.8);
+  text-underline-offset: 3px;
+}
+
+.consent a:hover {
+  color: #fff;
+}
+
+.button {
+  composes: solid from "../../ui/Button.module.css";
+  align-self: center;
+  height: 3rem;
+  margin-top: 0.75rem;
+  padding: 0 1.75rem;
+  font-size: 1rem;
+}
+
+.note {
+  min-height: 1.25rem;
+  margin: 0.25rem auto 0;
+  max-width: 34rem;
+  font-size: 0.8125rem;
+  color: rgba(255, 255, 255, 0.45);
+}
+
+/* Handy: Felder untereinander, Button volle Breite, Rollen-Knöpfe gross genug zum Tippen (44 px) */
+@media (max-width: 640px) {
+  .row {
+    grid-template-columns: 1fr;
+  }
+
+  .chip {
+    height: 2.75rem;
+  }
+
+  .button {
+    align-self: stretch;
+    height: 3.25rem;
+    font-size: 1.0625rem;
+  }
+}
+
+/* Kleine Handys: Überschrift so gross, dass jede Zeile ganz bleibt (kein Umbruch im Wort) */
+@media (max-width: 420px) {
+  .title {
+    font-size: 7.4vw;
+  }
+  .title span {
+    white-space: nowrap;
+  }
+}

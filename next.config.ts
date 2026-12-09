@@ -7,6 +7,8 @@ const nextConfig: NextConfig = {
   output: "export",
   // Ohne Server keine Bild-Optimierung durch Next: Bilder werden so ausgeliefert, wie sie in public/ liegen.
   images: { unoptimized: true },
+  // Nur Entwicklung: Handy im WLAN / per Tailscale darf den lokalen Server nutzen (sonst Warnung/Fehler beim Live-Neuladen)
+  allowedDevOrigins: ["192.168.178.63", "100.86.205.16"],
 };
 
 export default nextConfig;
