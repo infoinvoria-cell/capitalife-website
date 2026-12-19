@@ -52,8 +52,8 @@ Die Seite ist vorerst nur WARTELISTE / EARLY ACCESS / Coming soon. Keine echten 
 - Worker-Adresse: capitalife-website.young-wind-364f.workers.dev. Ziel-Domain: capitalife-invest.de (Domain bleibt bei IONOS, Nameserver auf Cloudflare carioca/miguel umgestellt, Mail laeuft weiter ueber IONOS: MX, SPF, DKIM s1/s2, _dmarc, autodiscover als "DNS only").
 - Datenschutz nennt Cloudflare statt Vercel. Vercel-Projekt nicht mehr noetig (Abschalten braucht Go).
 
-## Partnerseite /partner (Stand 19.12.2026, Branch feat/partner-rollen, noch nicht live)
+## Partnerseite /partner (Stand 19.12.2026, Go von Joris, live seit 19.12.2026)
 - Sektion 2: eine Canvas-Animation je Rolle (lib/cards/partner*.ts). FAQ mit fuenf Fragen zum Ablauf (content/partner/faq.ts).
 - Partner-Formular sendet wie die Startseiten-Warteliste ueber Web3Forms (lib/partnerApplication.ts). Die Route /api/partner-bewerbung gibt es nicht und wird nicht mehr genutzt.
 - Datenschutz hat den Abschnitt Partner-Warteliste (/privacy#partner). Speicherfrist 12 Monate: Freigabe durch Joris offen.
-- Offen: Live-Stand zeigt noch den alten Verguetungstext. Nach dem Deploy je einen echten Testeintrag pruefen.
+- Nach jedem Deploy, der die Formulare aendert: je einen echten Testeintrag senden und das Postfach pruefen.
