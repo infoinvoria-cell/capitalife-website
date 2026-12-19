@@ -5,6 +5,7 @@ export type DashboardCopy = {
   line1: string;
   line2: string;
   sub: string;
+  sample: string;
   mock: {
     page: string;
     pageSub: string;
@@ -25,6 +26,7 @@ export const dashboardCopy: Record<"en" | "de", DashboardCopy> = {
     line1: "Everything at a glance",
     line2: "in the partner dashboard",
     sub: "Referrals, status and tier clearly in one place.",
+    sample: "Sample view",
     mock: {
       page: "Hey Team",
       pageSub: "Partner program",
@@ -46,6 +48,7 @@ export const dashboardCopy: Record<"en" | "de", DashboardCopy> = {
     line1: "Alles auf einen Blick",
     line2: "im Partner-Dashboard",
     sub: "Empfehlungen, Status und Stufe übersichtlich an einem Ort.",
+    sample: "Beispielansicht",
     mock: {
       page: "Hey Team",
       pageSub: "Partnerprogramm",

@@ -99,6 +99,13 @@
   color: rgba(255, 255, 255, 0.62);
 }
 
+/* Hinweis, dass das Mockup kein fertiges Produkt zeigt */
+.sample {
+  margin: -0.5rem 0 0;
+  font-size: 0.75rem;
+  color: rgba(255, 255, 255, 0.45);
+}
+
 /* Bühne: gross, zeigt nur den oberen Teil der Geräte. Masse in cqw der Bühne, damit Rahmen echt mitskalieren. */
 .stage {
   position: relative;
