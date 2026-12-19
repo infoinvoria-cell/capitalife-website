@@ -3,11 +3,15 @@
 import { AnimCanvas } from "@/components/sections/home/About/AnimCanvas";
 import cards from "@/components/sections/home/About/Cards.module.css";
 import { partnerCopy } from "@/content/partner/partner";
-import { drawNetwork, drawReferrer, drawSales } from "@/lib/cards/partnerRoles";
+import { drawNetwork, drawReferrer, drawSales, networkDrag, salesDrag } from "@/lib/cards/partnerRoles";
 import { useLanguage } from "@/lib/i18n/language";
 import styles from "./PartnerInfo.module.css";
 
-const DRAW = { tippgeber: drawReferrer, vertrieb: drawSales, netzwerk: drawNetwork };
+const VISUAL = {
+  tippgeber: { draw: drawReferrer, drag: undefined },
+  vertrieb: { draw: drawSales, drag: salesDrag },
+  netzwerk: { draw: drawNetwork, drag: networkDrag },
+};
 
 // Sektion 2 der Partnerseite: "Für wen ist das?", je Rolle eine Karte (gleicher Rahmen wie auf der Startseite)
 // mit eigener ruhiger Animation. Die Rollen sind dieselben wie im Formular.
@@ -25,7 +29,7 @@ export function PartnerInfo() {
         {items.map((c, i) => (
           <li key={c.key} className={cards["item"]} data-reveal={String(i + 2)}>
             <div className={`${cards["frame"]} ${styles["frame"]}`}>
-              <AnimCanvas draw={DRAW[c.key]} className={cards["art"]} />
+              <AnimCanvas {...VISUAL[c.key]} className={cards["art"]} />
             </div>
             <h3 className={cards["title"]}>{c.title}</h3>
             <p className={cards["text"]}>{c.text}</p>

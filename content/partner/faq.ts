@@ -1,5 +1,5 @@
-// Fragen und Antworten auf /partner. Neuer Rechtstext: vor dem Veröffentlichen von Joris freigeben und
-// anwaltlich prüfen lassen. Keine Zahlen, keine Vergütungsangaben, keine Beratung als Leistung.
+// Fragen und Antworten auf /partner. Nur Fakten zum Ablauf der Warteliste: keine Zahlen, keine
+// Vergütung, keine Rechtsauslegung, keine Zusagen. Vor dem Veröffentlichen von Joris freigeben.
 export type FaqCopy = {
   title: string;
   items: readonly { q: string; a: string }[];
@@ -9,19 +9,21 @@ export const faqCopy: Record<"en" | "de", FaqCopy> = {
   en: {
     title: "Questions and answers",
     items: [
-      { q: "What does a referrer do?", a: "A referrer only makes the contact, and only with the person's consent. Capitalife takes it from there." },
-      { q: "What is a referrer not allowed to do?", a: "Explaining, recommending or advising on products. Accepting documents or applications is not part of the role either." },
-      { q: "Is a licence required?", a: "Simply making a contact generally does not require one. Anything beyond that is governed by the partner agreement and may require a licence of its own." },
-      { q: "What happens after signing up?", a: "Every request is reviewed personally. The reply comes by email. Signing up is without obligation." },
+      { q: "Who is the waitlist for?", a: "For private referrers, sales organisations and networks." },
+      { q: "Is signing up binding?", a: "No. Signing up does not create a partnership, and there is no entitlement to one." },
+      { q: "What happens after signing up?", a: "Every request is reviewed personally. The reply comes by email." },
+      { q: "Is this an investment offer?", a: "No. The partner waitlist is not an investment offer, not investment advice and not the brokerage of financial investments." },
+      { q: "Can consent be withdrawn?", a: "Yes, at any time with effect for the future, by email to info@capitalife-invest.de." },
     ],
   },
   de: {
     title: "Fragen und Antworten",
     items: [
-      { q: "Was macht ein Tippgeber?", a: "Ein Tippgeber stellt nur den Kontakt her, und nur mit Zustimmung der Person. Alles Weitere übernimmt Capitalife." },
-      { q: "Was darf ein Tippgeber nicht?", a: "Produkte erklären, empfehlen oder dazu beraten. Auch Anträge entgegennehmen gehört nicht zur Rolle." },
-      { q: "Braucht man eine Zulassung?", a: "Für das reine Herstellen eines Kontakts in der Regel nicht. Alles darüber hinaus regelt der Partnervertrag und kann eine eigene Erlaubnis erfordern." },
-      { q: "Was passiert nach dem Eintragen?", a: "Jede Anfrage wird persönlich geprüft. Die Antwort kommt per E-Mail. Der Eintrag ist unverbindlich." },
+      { q: "An wen richtet sich die Warteliste?", a: "An private Tippgeber, Vertriebe und Netzwerke." },
+      { q: "Ist der Eintrag verbindlich?", a: "Nein. Durch den Eintrag entsteht noch keine Partnerschaft, und ein Anspruch darauf besteht nicht." },
+      { q: "Was passiert nach dem Eintragen?", a: "Jede Anfrage wird persönlich geprüft. Die Rückmeldung kommt per E-Mail." },
+      { q: "Ist das ein Anlageangebot?", a: "Nein. Die Partner-Warteliste ist kein Anlageangebot, keine Anlageberatung und keine Vermittlung von Finanzanlagen." },
+      { q: "Kann die Einwilligung widerrufen werden?", a: "Ja, jederzeit für die Zukunft, per E-Mail an info@capitalife-invest.de." },
     ],
   },
 };
