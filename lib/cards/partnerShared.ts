@@ -16,6 +16,10 @@ export const spring = (x: number) => {
   return k >= 1 ? 1 : 1 - Math.exp(-6 * k) * Math.cos(9 * k);
 };
 
+// Optische Mitte = Kreismitte des "C" (108 von 190 px Breite), nicht Bildmitte: das C ist rechts offen.
+// Darum rückt das Zeichen ein paar Pixel nach links.
+const CENTER_X = 108 / 190;
+
 let icon: HTMLImageElement | null = null;
 export function drawIcon(ctx: Ctx, [x, y]: Point, h: number) {
   if (!icon && typeof Image !== "undefined") {
@@ -24,7 +28,7 @@ export function drawIcon(ctx: Ctx, [x, y]: Point, h: number) {
   }
   if (!icon?.complete || !icon.naturalWidth) return;
   const w = (h * icon.naturalWidth) / icon.naturalHeight;
-  ctx.drawImage(icon, x - w / 2, y - h / 2, w, h);
+  ctx.drawImage(icon, x - w * CENTER_X, y - h / 2, w, h);
 }
 
 // Weicher Lichtschein als Verlauf (kein shadowBlur: das ruckelt auf Handys)
