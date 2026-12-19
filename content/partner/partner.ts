@@ -39,7 +39,6 @@ export type PartnerCopy = {
     invalid: string;
     sending: string;
     success: string;
-    simulated: string;
     error: string;
   };
 };
@@ -105,7 +104,6 @@ export const partnerCopy: Record<"en" | "de", PartnerCopy> = {
       invalid: "Please enter your name, a valid email address, choose a role and confirm the consent.",
       sending: "Sending …",
       success: "Thank you! The entry on the partner waitlist is saved. The reply will come by email.",
-      simulated: "Local simulation: nothing was sent.",
       error: "That did not work. Please try again or email info@capitalife-invest.de.",
     },
   },
@@ -150,7 +148,6 @@ export const partnerCopy: Record<"en" | "de", PartnerCopy> = {
       invalid: "Bitte Name, gültige E-Mail-Adresse und Rolle angeben und die Einwilligung bestätigen.",
       sending: "Wird gesendet …",
       success: "Danke! Der Eintrag auf der Partner-Warteliste ist gespeichert. Die Rückmeldung kommt per E-Mail.",
-      simulated: "Lokal simuliert: Es wurde nichts gesendet.",
       error: "Das hat nicht geklappt. Bitte erneut versuchen oder an info@capitalife-invest.de schreiben.",
     },
   },

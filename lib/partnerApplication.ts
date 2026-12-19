@@ -1,7 +1,7 @@
-// Partner-Bewerbung (nicht Investor). Geht an die eigene Route /api/partner-bewerbung des Website-Workers,
-// die sie mit eigenem Betreff per E-Mail weiterleitet. Kein ref, keine Weitergabe ans Investor-Tracking.
-// Lokal (next dev) gibt es keinen Worker: dort wird nur simuliert und nichts gesendet.
+// Partner-Warteliste (nicht Investor): geht wie die Warteliste der Startseite über Web3Forms als E-Mail an
+// unser Postfach. Kein ref, keine Weitergabe ans Partner- oder Investor-Tracking.
 import type { PartnerType } from "@/content/partner/partner";
+import { waitlistKey } from "@/lib/waitlist";
 
 export type PartnerApplication = {
   name: string;
@@ -14,23 +14,30 @@ export type PartnerApplication = {
   einwilligung: string;
 };
 
-export type ApplyResult = "ok" | "simulated" | "error";
-
-export async function applyAsPartner(a: PartnerApplication): Promise<ApplyResult> {
-  if (process.env.NODE_ENV === "development") {
-    console.info("[Partner-Bewerbung, lokal simuliert]", a);
-    await new Promise((r) => setTimeout(r, 500));
-    return "simulated";
-  }
+export async function applyAsPartner(a: PartnerApplication): Promise<boolean> {
   try {
-    const res = await fetch("/api/partner-bewerbung", {
+    const res = await fetch("https://api.web3forms.com/submit", {
       method: "POST",
       headers: { "Content-Type": "application/json", Accept: "application/json" },
-      body: JSON.stringify({ ...a, typ: "partner", zeitpunkt: new Date().toISOString(), botcheck: false }),
+      body: JSON.stringify({
+        access_key: waitlistKey,
+        subject: "Neue Anmeldung Partner-Warteliste Capitalife",
+        from_name: "Capitalife Website",
+        name: a.name,
+        email: a.email,
+        rolle: a.art,
+        ...(a.telefon ? { telefon: a.telefon } : {}),
+        ...(a.firma ? { firma: a.firma } : {}),
+        ...(a.nachricht ? { nachricht: a.nachricht } : {}),
+        sprache: a.sprache,
+        zeitpunkt: new Date().toISOString(),
+        einwilligung: a.einwilligung,
+        botcheck: false,
+      }),
     });
     const data = (await res.json()) as { success?: boolean };
-    return res.ok && data.success === true ? "ok" : "error";
+    return res.ok && data.success === true;
   } catch {
-    return "error";
+    return false;
   }
 }
