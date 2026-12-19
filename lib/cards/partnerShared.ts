@@ -18,7 +18,7 @@ export const spring = (x: number) => {
 
 // Optische Mitte = Kreismitte des "C" (108 von 190 px Breite), nicht Bildmitte: das C ist rechts offen.
 // Darum rückt das Zeichen ein paar Pixel nach links.
-const CENTER_X = 108 / 190;
+export const CENTER_X = 108 / 190;
 
 let icon: HTMLImageElement | null = null;
 export function drawIcon(ctx: Ctx, [x, y]: Point, h: number) {

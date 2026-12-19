@@ -2,6 +2,7 @@
 // Am rechten Kugelrand springen die Tool-Logos (weiss, einfarbig) Schritt für Schritt weiter (Federphysik).
 import { tools } from "@/content/home/tools";
 import { logoMark } from "@/lib/cards/logos";
+import { CENTER_X } from "@/lib/cards/partnerShared";
 import type { DragHandlers, Draw } from "@/lib/cards/types";
 
 let icon: HTMLImageElement | null = null;
@@ -76,7 +77,7 @@ export const toolsArc: Draw = (ctx, w, h, t) => {
   if (img?.complete && img.naturalWidth) {
     const ih = h * 0.3;
     const iw = (ih * img.naturalWidth) / img.naturalHeight;
-    ctx.drawImage(img, w * 0.24 - iw / 2, cy - ih / 2, iw, ih);
+    ctx.drawImage(img, w * 0.24 - iw * CENTER_X, cy - ih / 2, iw, ih); // Kreis des C mittig
   }
 
   // Logos: springen nacheinander nach oben, die Mitte ist hell und etwas grösser

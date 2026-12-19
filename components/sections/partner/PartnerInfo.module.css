@@ -123,10 +123,3 @@
     box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.11);
   }
 }
-
-/* Handy: auf den Boxen muss die Seite weiter hoch und runter wischbar sein (die Vertrieb-Box hielt den Finger fest). */
-@media (pointer: coarse) {
-  .frame canvas {
-    touch-action: pan-y pinch-zoom !important;
-  }
-}

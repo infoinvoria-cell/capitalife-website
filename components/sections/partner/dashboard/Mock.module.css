@@ -99,6 +99,7 @@
   width: 100%;
   height: 100%;
   object-fit: contain;
+  translate: -6.8% 0; /* Kreis des C mittig, nicht die Bildkante */
 }
 .dockItem,
 .tabbar span {

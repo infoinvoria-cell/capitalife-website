@@ -173,3 +173,10 @@
     transition: none;
   }
 }
+
+/* Handy: auf den Boxen muss die Seite weiter hoch und runter wischbar sein (sonst hält die Box den Finger fest). */
+@media (pointer: coarse) {
+  .frame canvas {
+    touch-action: pan-y pinch-zoom !important;
+  }
+}
