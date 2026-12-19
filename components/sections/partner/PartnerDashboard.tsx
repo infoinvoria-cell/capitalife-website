@@ -23,6 +23,9 @@ export function PartnerDashboard() {
       <p className={styles["sub"]} data-reveal="2">
         {t.sub}
       </p>
+      <p className={styles["sample"]} data-reveal="2">
+        {t.sample}
+      </p>
 
       {/* Mockup ist nur Bild: für Vorlesehilfen und Suchmaschinen ausgeblendet, nicht markierbar; nur das Dock reagiert auf Hover */}
       <div className={styles["stage"]} aria-hidden data-nosnippet>
