@@ -7,7 +7,7 @@ import type { LegalCopy } from "./types";
 export const privacyCopy: LegalCopy = {
   de: {
     title: "Datenschutz",
-    updated: "Stand: Oktober 2026",
+    updated: "Stand: Dezember 2026",
     intro:
       "Wir verarbeiten personenbezogene Daten nur, soweit es für den Betrieb dieser Website nötig ist. Wir setzen keine Cookies, keine Analyse- oder Tracking-Werkzeuge und keine Werbedienste ein.",
     sections: [
@@ -67,6 +67,15 @@ export const privacyCopy: LegalCopy = {
         ],
       },
       {
+        id: "partner",
+        heading: "Partner-Warteliste",
+        paragraphs: [
+          "Wenn Sie sich für die Partner-Warteliste eintragen, verarbeiten wir Ihren Namen, Ihre E-Mail-Adresse und die gewünschte Rolle sowie, falls angegeben, Telefonnummer, Firma und Nachricht. Hinzu kommen die gewählte Sprache, der Zeitpunkt und der Wortlaut Ihrer Einwilligung. Zweck ist, Ihre Anfrage zu prüfen und Sie wegen einer Partnerschaft zu kontaktieren. Rechtsgrundlage ist Ihre Einwilligung (Art. 6 Abs. 1 lit. a DSGVO), die Sie jederzeit per E-Mail an info@capitalife-invest.de mit Wirkung für die Zukunft widerrufen können.",
+          "Die Übermittlung erfolgt wie bei der Warteliste über den Formulardienst Web3Forms (Abschnitt 6: Indien und USA, kein Angemessenheitsbeschluss, kein Vertrag zur Auftragsverarbeitung) und deshalb nur auf Grundlage Ihrer ausdrücklichen Einwilligung (Art. 49 Abs. 1 lit. a DSGVO).",
+          "Wir speichern Ihre Angaben, bis Sie Ihre Einwilligung widerrufen. Kommt keine Partnerschaft zustande, löschen wir sie spätestens 12 Monate nach Ihrem Eintrag.",
+        ],
+      },
+      {
         heading: "7. Ihre Rechte",
         paragraphs: ["Sie haben das Recht auf:"],
         items: [
@@ -101,7 +110,7 @@ export const privacyCopy: LegalCopy = {
   en: {
     title: "Privacy",
     updated:
-      "As of October 2026 · English translation, the German version prevails",
+      "As of December 2026 · English translation, the German version prevails",
     intro:
       "We only process personal data as far as necessary to operate this website. We use no cookies, no analytics or tracking tools and no advertising services.",
     sections: [
@@ -158,6 +167,15 @@ export const privacyCopy: LegalCopy = {
           "If you also tick the box for the person who recommended us, we transmit your email address, the time and the referral identifier to the protected Capitalife partner area (hosting by Cloudflare, database by Supabase). The person who recommended us can see there that you signed up. The legal basis is your consent (Art. 6(1)(a) GDPR), which you can withdraw at any time by emailing info@capitalife-invest.de; we then delete the entry.",
           "The data is transmitted via the form service Web3Forms, offered by Web3Creative, Kerala, India, with servers in the USA. Web3Forms forwards the details to us by email and, according to its own statement, does not store submissions; server logs there are deleted about every two months. There is no EU adequacy decision for India or for this provider in the USA, and no data processing agreement is in place. There is therefore a risk that authorities there may access the data and that your rights may be harder to enforce. The transfer therefore only takes place on the basis of your explicit consent (Art. 49(1)(a) GDPR).",
           "We store your details until you withdraw your consent or the waitlist ends, and delete them afterwards. If you reply to our early access email, we additionally process your name and, if provided, your phone number in order to contact you by email or phone (Art. 6(1)(a) GDPR). We delete these details after withdrawal, at the latest 12 months after the launch or as soon as it is clear that it will not take place.",
+        ],
+      },
+      {
+        id: "partner",
+        heading: "Partner waitlist",
+        paragraphs: [
+          "If you join the partner waitlist, we process your name, email address and desired role and, if provided, phone number, company and message. We also process the chosen language, the time and the wording of your consent. The purpose is to review your request and to contact you about a partnership. The legal basis is your consent (Art. 6(1)(a) GDPR), which you can withdraw at any time with effect for the future by emailing info@capitalife-invest.de.",
+          "As with the waitlist, the data is transmitted via the form service Web3Forms (section 6: India and the USA, no adequacy decision, no data processing agreement) and therefore only on the basis of your explicit consent (Art. 49(1)(a) GDPR).",
+          "We store your details until you withdraw your consent. If no partnership is established, we delete them at the latest 12 months after you signed up.",
         ],
       },
       {

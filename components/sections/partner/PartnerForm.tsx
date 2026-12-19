@@ -32,7 +32,7 @@ export function PartnerForm() {
     if (!v.name.trim() || !EMAIL.test(v.email.trim()) || !type || !consent) return setMessage(t.invalid);
     setBusy(true);
     setMessage(t.sending);
-    const result = await applyAsPartner({
+    const ok = await applyAsPartner({
       name: v.name.trim(),
       email: v.email.trim(),
       art: type,
@@ -43,8 +43,8 @@ export function PartnerForm() {
       einwilligung: `${t.consent} ${t.privacy}`,
     });
     setBusy(false);
-    if (result === "error") return setMessage(t.error);
-    setMessage(result === "simulated" ? `${t.success} ${t.simulated}` : t.success);
+    if (!ok) return setMessage(t.error);
+    setMessage(t.success);
     setV(EMPTY);
     setType(null);
     setConsent(false);

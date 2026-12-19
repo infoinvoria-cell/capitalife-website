@@ -1,31 +1,20 @@
 import type { DashboardCopy } from "@/content/partner/dashboard";
-import { IconBars, IconChart, IconCheck, IconGlobe, IconLock, IconTrophy } from "./MockIcons";
+import { IconBars, IconChart, IconGlobe, IconLock, IconTrophy } from "./MockIcons";
 import x from "./MockCards.module.css";
 import s from "./Mock.module.css";
 
 type Mock = DashboardCopy["mock"];
 
-// Checkliste-Kasten oben in "So läuft es": Stand der Unterlagen mit Fortschritt, Knopf darunter.
-export function Checklist({ t }: { t: Mock }) {
-  return (
-    <div className={s["box"]}>
-      <span className={s["boxTitle"]}>{t.checklist}</span>
-      <span className={s["progress"]}><span /></span>
-      <span className={s["pill"]}>{t.open}</span>
-    </div>
-  );
-}
-
-// Schritte-Liste wie im Dashboard: Nummer im Kreis, Titel, optional eine kurze graue Zeile.
+// Schritte-Liste wie im Dashboard: Nummer im Kreis, ein Wort, darunter nur ein grauer Balken statt Text.
 export function Steps({ items, max }: { items: Mock["stepItems"]; max?: number }) {
   return (
     <div className={s["stepList"]}>
-      {items.slice(0, max ?? items.length).map((it, i) => (
-        <div key={it.title} className={s["stepRow"]}>
+      {items.slice(0, max ?? items.length).map((title, i) => (
+        <div key={title} className={s["stepRow"]}>
           <span className={s["num"]}>{i + 1}</span>
           <span className={s["lines"]}>
-            <span className={s["stepTitle"]}>{it.title}</span>
-            {it.text && <span className={s["stepText"]}>{it.text}</span>}
+            <span className={s["stepTitle"]}>{title}</span>
+            <span className={s["stepBar"]} style={{ width: `${[72, 54, 64, 46, 58][i % 5]}%` }} />
           </span>
         </div>
       ))}
@@ -46,12 +35,11 @@ export function Phase({ t }: { t: Mock }) {
           </div>
         ))}
       </div>
-      <p className={s["next"]}>{t.next}</p>
     </>
   );
 }
 
-// "Was uns wichtig ist" wie im Dashboard: zwei Punkte, kurzer Satz, zwei Häkchen-Chips, Erde rechts unten.
+// "Was uns wichtig ist" wie im Dashboard: zwei Punkte, Erde rechts unten.
 export function ImportantCard({ t }: { t: Mock["important"] }) {
   return (
     <section className={`${s["card"]} ${x["important"]}`}>
@@ -63,12 +51,6 @@ export function ImportantCard({ t }: { t: Mock["important"] }) {
       <div className={x["focus"]}>
         <div><IconLock />{t.items[0]}</div>
         <div><IconBars />{t.items[1]}</div>
-      </div>
-      <p className={x["note"]}>{t.note}</p>
-      <div className={x["chips"]}>
-        {t.chips.map((c) => (
-          <span key={c}><IconCheck />{c}</span>
-        ))}
       </div>
     </section>
   );
