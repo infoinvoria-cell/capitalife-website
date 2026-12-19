@@ -1,6 +1,6 @@
 import type { DashboardCopy } from "@/content/partner/dashboard";
 import { IconChat, IconFlag, IconList, NAV_ICONS } from "./MockIcons";
-import { Checklist, Phase, Steps } from "./MockParts";
+import { Phase, Steps } from "./MockParts";
 import s from "./Mock.module.css";
 
 // Nachbau der Dashboard-Startseite (Handy): Kopf mit Logo rechts, Karten untereinander,
@@ -23,8 +23,7 @@ export function PhoneMock({ t }: { t: DashboardCopy["mock"] }) {
           <span className={s["cardIcon"]}><IconList /></span>
           {t.steps}
         </h4>
-        <Checklist t={t} />
-        <Steps items={t.stepItems} max={2} />
+        <Steps items={t.stepItems} max={3} />
       </section>
       <section className={s["card"]}>
         <h4 className={s["cardHead"]}>

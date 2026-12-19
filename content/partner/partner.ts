@@ -18,11 +18,8 @@ export type PartnerCopy = {
   secondary: Link;
   kpis: readonly { label: string; value: string }[];
   statement: string;
-  cards: readonly (Item & { key: "path" | "tiers" | "board" })[];
-  /** Beschriftungen in den animierten Karten */
-  visuals: {
-    path: readonly [string, string, string];
-  };
+  /** eine Karte je Rolle, gleiche Schlüssel wie im Formular */
+  cards: readonly (Item & { key: PartnerType })[];
   stepsTitle: string;
   steps: readonly Item[];
   form: {
@@ -78,15 +75,12 @@ export const partnerCopy: Record<"en" | "de", PartnerCopy> = {
       { label: "Partnership", value: "Long-term" },
       { label: "Entry", value: "Founder status" },
     ],
-    statement: "Partners make the introduction. Capitalife takes care of everything else.",
+    statement: "Who is it for?",
     cards: [
-      { key: "path", title: "Simple process", text: "Recommend a contact. Capitalife holds every conversation. Then the partner receives the agreed remuneration." },
-      { key: "tiers", title: "Tier model", text: "Five tiers, the remuneration share grows with each tier. As a founder, every threshold is 50% lower." },
-      { key: "board", title: "Leaderboard", text: "A ranking of all partners, with additional bonuses for the top places." },
+      { key: "tippgeber", title: "Private referrer", text: "Makes the contact, with the person's consent." },
+      { key: "vertrieb", title: "Sales", text: "Brings their own contacts. Tasks are set out in the partner agreement." },
+      { key: "netzwerk", title: "Network", text: "Opens up a network. The collaboration is agreed individually." },
     ],
-    visuals: {
-      path: ["Recommend", "We advise", "Get remunerated"],
-    },
     stepsTitle: "What happens next",
     steps: [
       { title: "Sign up", text: "Name, email and preferred role. Nothing more is needed." },
@@ -126,15 +120,12 @@ export const partnerCopy: Record<"en" | "de", PartnerCopy> = {
       { label: "Partnerschaft", value: "Langfristig" },
       { label: "Einstieg", value: "Founder Status" },
     ],
-    statement: "Partner stellen den Kontakt her. Alles Weitere übernimmt Capitalife.",
+    statement: "Für wen ist das?",
     cards: [
-      { key: "path", title: "Einfacher Ablauf", text: "Kontakt empfehlen. Jedes Gespräch führt Capitalife. Danach folgt die vereinbarte Vergütung." },
-      { key: "tiers", title: "Stufenmodell", text: "Fünf Stufen, mit jeder Stufe steigt der Vergütungsanteil. Als Founder liegt jede Schwelle 50% niedriger." },
-      { key: "board", title: "Leaderboard", text: "Ein Ranking aller Partner, mit zusätzlichen Boni für die vorderen Plätze." },
+      { key: "tippgeber", title: "Privater Tippgeber", text: "Stellt den Kontakt her, mit Zustimmung der Person." },
+      { key: "vertrieb", title: "Vertrieb", text: "Bringt eigene Kontakte mit. Aufgaben regelt der Partnervertrag." },
+      { key: "netzwerk", title: "Netzwerk", text: "Öffnet ein Netzwerk. Die Zusammenarbeit wird einzeln abgestimmt." },
     ],
-    visuals: {
-      path: ["Empfehlen", "Wir beraten", "Vergütung erhalten"],
-    },
     stepsTitle: "So geht es weiter",
     steps: [
       { title: "Eintragen", text: "Name, E-Mail und gewünschte Rolle. Mehr ist nicht nötig." },

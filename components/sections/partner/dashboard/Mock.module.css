@@ -218,50 +218,6 @@
   height: 1.1em;
 }
 
-.box {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 0.8em;
-  padding: 1.1em;
-  border-radius: 1em;
-  background: rgba(255, 255, 255, 0.07);
-}
-.boxTitle {
-  font-size: 0.9em;
-  font-weight: 500;
-  color: rgba(245, 245, 247, 0.85);
-}
-/* Fortschritt ohne Zahl */
-.progress {
-  display: block;
-  width: 100%;
-  height: 0.35em;
-  border-radius: 1em;
-  background: rgba(255, 255, 255, 0.08);
-}
-.progress span {
-  display: block;
-  width: 38%;
-  height: 100%;
-  border-radius: inherit;
-  background: linear-gradient(90deg, rgba(226, 202, 122, 0.6), #e2ca7a);
-  transform-origin: left;
-  animation: fill 6s ease-in-out infinite;
-}
-@keyframes fill {
-  0% { transform: scaleX(0.15); }
-  45%, 85% { transform: scaleX(1); }
-  100% { transform: scaleX(0.15); }
-}
-.pill {
-  padding: 0.5em 1em;
-  border-radius: 2em;
-  font-size: 0.8em;
-  font-weight: 500;
-  background: rgba(255, 255, 255, 0.09);
-}
-
 .stepList {
   display: flex;
   flex-direction: column;
@@ -297,9 +253,10 @@
   font-weight: 500;
   color: #f5f5f7;
 }
-.stepText {
-  font-size: 0.82em;
-  color: rgba(245, 245, 247, 0.5);
+.stepBar {
+  height: 0.45em;
+  border-radius: 1em;
+  background: rgba(245, 245, 247, 0.12);
 }
 
 .phaseValue {
@@ -345,7 +302,6 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .progress span,
   .stepperItem[data-active] span {
     animation: none;
   }
@@ -372,12 +328,6 @@
   background: rgba(30, 30, 34, 0.75);
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
   backdrop-filter: blur(12px);
-}
-
-.next {
-  margin: 0.6em 0 0;
-  font-size: 0.85em;
-  color: rgba(245, 245, 247, 0.55);
 }
 
 /* Chat-Knopf unten rechts wie im Dashboard */

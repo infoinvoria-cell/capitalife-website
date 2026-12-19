@@ -1,6 +1,6 @@
 import type { DashboardCopy } from "@/content/partner/dashboard";
 import { IconChat, IconFlag, IconList, NAV_ICONS } from "./MockIcons";
-import { ChartCard, Checklist, ImportantCard, Phase, Steps } from "./MockParts";
+import { ChartCard, ImportantCard, Phase, Steps } from "./MockParts";
 import s from "./Mock.module.css";
 
 // Nachbau der Dashboard-Startseite (Desktop) wie das echte Dashboard: Dock links (Logo + Home, Rechner, Tracking,
@@ -41,7 +41,6 @@ export function DesktopMock({ t }: { t: DashboardCopy["mock"] }) {
             <span className={s["cardIcon"]}><IconList /></span>
             {t.steps}
           </h4>
-          <Checklist t={t} />
           <Steps items={t.stepItems} />
         </section>
 

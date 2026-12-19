@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 
 import { Footer } from "@/components/sections/home/Footer/Footer";
 import { PartnerDashboard } from "@/components/sections/partner/PartnerDashboard";
+import { PartnerFaq } from "@/components/sections/partner/PartnerFaq";
 import { PartnerForm } from "@/components/sections/partner/PartnerForm";
 import { PartnerHeroMinimal } from "@/components/sections/partner/PartnerHeroMinimal";
 import { PartnerInfo } from "@/components/sections/partner/PartnerInfo";
@@ -23,6 +24,7 @@ export default function PartnerPage() {
       <PartnerDashboard />
       <PartnerSteps />
       <PartnerForm />
+      <PartnerFaq />
       <Footer />
       <ScrollReveal />
       <BackToTop />

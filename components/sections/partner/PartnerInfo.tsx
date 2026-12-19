@@ -1,30 +1,19 @@
 "use client";
 
-import { useMemo } from "react";
-
 import { AnimCanvas } from "@/components/sections/home/About/AnimCanvas";
 import cards from "@/components/sections/home/About/Cards.module.css";
 import { partnerCopy } from "@/content/partner/partner";
-import { makePartnerBoard } from "@/lib/cards/partnerBoard";
-import { makePartnerPath } from "@/lib/cards/partnerPath";
-import { makePartnerTiers } from "@/lib/cards/partnerTiers";
+import { drawNetwork, drawReferrer, drawSales } from "@/lib/cards/partnerRoles";
 import { useLanguage } from "@/lib/i18n/language";
 import styles from "./PartnerInfo.module.css";
 
-// Sektion 2 der Partnerseite: Satz, drei Karten wie auf der Startseite (gleicher Rahmen, Titel, Text),
-// jede mit eigener ruhiger Animation. "So geht es weiter" steht in PartnerSteps (nach dem Dashboard).
+const DRAW = { tippgeber: drawReferrer, vertrieb: drawSales, netzwerk: drawNetwork };
+
+// Sektion 2 der Partnerseite: "Für wen ist das?", je Rolle eine Karte (gleicher Rahmen wie auf der Startseite)
+// mit eigener ruhiger Animation. Die Rollen sind dieselben wie im Formular.
 export function PartnerInfo() {
   const { lang } = useLanguage();
-  const { statement, cards: items, visuals } = partnerCopy[lang];
-  // Zeichenfunktionen je Sprache neu, damit die Beschriftung im Bild mitwechselt
-  const draw = useMemo(
-    () => ({
-      path: makePartnerPath(visuals.path),
-      tiers: makePartnerTiers(),
-      board: makePartnerBoard(),
-    }),
-    [visuals],
-  );
+  const { statement, cards: items } = partnerCopy[lang];
 
   return (
     <section className={styles["info"]} id="partner-info">
@@ -36,14 +25,13 @@ export function PartnerInfo() {
         {items.map((c, i) => (
           <li key={c.key} className={cards["item"]} data-reveal={String(i + 2)}>
             <div className={`${cards["frame"]} ${styles["frame"]}`}>
-              <AnimCanvas draw={draw[c.key]} className={cards["art"]} startOnVisible={c.key === "path"} />
+              <AnimCanvas draw={DRAW[c.key]} className={cards["art"]} />
             </div>
             <h3 className={cards["title"]}>{c.title}</h3>
             <p className={cards["text"]}>{c.text}</p>
           </li>
         ))}
       </ul>
-
     </section>
   );
 }
